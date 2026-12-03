@@ -2,7 +2,8 @@
   "config": {
     "name": "tumblr",
     "label": "Tumblr",
-    "description": "Use Tumblr for your blog.",
+    "description": "Legacy Tumblr CNAME record kept for existing configurations.",
+    "deprecated": true,
     "default-subdomain": "blog",
     "category": "blogging"
   },
