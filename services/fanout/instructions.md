@@ -1,1 +1,1 @@
-Enter your Fanout realm ID.
+This service is deprecated.
