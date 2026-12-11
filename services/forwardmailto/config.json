@@ -1,0 +1,66 @@
+{
+  "config": {
+    "name": "forwardmailto",
+    "label": "ForwardMailTo",
+    "description": "Forward business email to your existing inbox and reply from your domain. Create your addresses in ForwardMailTo and review any existing MX records before applying.",
+    "category": "email"
+  },
+  "fields": [
+    {
+      "name": "mx_target",
+      "label": "MX target",
+      "description": "Copy the MX target from your ForwardMailTo domain setup."
+    },
+    {
+      "name": "verification_txt",
+      "label": "Ownership TXT value",
+      "description": "Copy the full ownership TXT value from your ForwardMailTo domain setup."
+    },
+    {
+      "name": "dkim_1",
+      "label": "First DKIM selector",
+      "description": "Copy the part before ._domainkey in the first DKIM record name."
+    },
+    {
+      "name": "dkim_2",
+      "label": "Second DKIM selector",
+      "description": "Copy the part before ._domainkey in the second DKIM record name."
+    },
+    {
+      "name": "dkim_3",
+      "label": "Third DKIM selector",
+      "description": "Copy the part before ._domainkey in the third DKIM record name."
+    }
+  ],
+  "records": [
+    {
+      "type": "MX",
+      "prio": 10,
+      "content": "{{mx_target}}",
+      "ttl": 3600
+    },
+    {
+      "type": "TXT",
+      "content": "{{verification_txt}}",
+      "ttl": 3600
+    },
+    {
+      "name": "{{dkim_1}}._domainkey",
+      "type": "CNAME",
+      "content": "{{dkim_1}}.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "name": "{{dkim_2}}._domainkey",
+      "type": "CNAME",
+      "content": "{{dkim_2}}.dkim.amazonses.com",
+      "ttl": 3600
+    },
+    {
+      "name": "{{dkim_3}}._domainkey",
+      "type": "CNAME",
+      "content": "{{dkim_3}}.dkim.amazonses.com",
+      "ttl": 3600
+    }
+  ]
+}
