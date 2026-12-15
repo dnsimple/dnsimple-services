@@ -1,0 +1,5 @@
+1. Add your domain in [ForwardMailTo](https://forwardmail.to/) and configure the addresses and destination inboxes you want to use.
+2. In the ForwardMailTo DNS setup, copy the MX target, the full ownership TXT value, and the selector before `._domainkey` from each of the three DKIM CNAME hosts. Wait for all three records to appear before continuing.
+3. Apply this service when you are ready to switch incoming mail. If you use DNSimple email forwarding, turn it off at cutover. Save the old provider's MX records so you can restore them if needed. DNSimple leaves existing MX records in place after applying this service. At cutover, remove the old provider's MX records so mail routes to ForwardMailTo.
+4. Follow the ForwardMailTo DNS setup for SPF and DMARC. If an SPF record already exists, add `include:amazonses.com` to it before the final `all` mechanism. Keep a single SPF record and preserve the entries for services you still use. Review any existing DMARC policy before changing it.
+5. Verify the records in ForwardMailTo and send a test from a separate inbox to a configured address on your domain. Check that the message arrives in the destination inbox.
